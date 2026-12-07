@@ -18,7 +18,7 @@ Four folders are not part of the main list:
 | [daily-ts](daily-ts/) | 1.0 | Daily TypeScript practice drill. Picks a random topic from a curated foundations-to-mastery list (plus tooling) and generates a 5–10 minute exercise or Q&A, followed by feedback. |
 | [explainer-artifact](explainer-artifact/) | 1.0 | House style for a published HTML page that explains a tool, system, API or concept: a short overview, then one labelled reference section holding all the depth. Built to be reopened and shared, not printed. |
 | [explainer-sheet](explainer-sheet/) | 1.0 | Builds a printable explainer or cheatsheet that teaches mainly through diagrams, at a chosen reading level. Fits it to a page budget by measuring rendered pages. |
-| [handoff](handoff/) | 1.0 | Compacts the current conversation into a handoff document so a fresh agent can continue the work, including suggested skills to invoke. |
+| [handoff](handoff/) | 1.1 | Compacts the current conversation into a handoff document so a fresh agent can continue the work, including suggested skills to invoke. |
 | [kiss](kiss/) | 1.0 | Keep It Simple mode. Every answer is cut to the tl;dr: essentials only, cleanly spaced and easy to scan. |
 | [onboard-docs](onboard-docs/) | 1.0 | Analyses a codebase and writes 1–4 skimmable onboarding docs under `/docs/onboard/`, covering topology, sequence diagrams, logic flowcharts and testing. |
 | [se-tag](se-tag/) | 1.0 | Tags software-engineering topics with an emoji, category and subtopic prefix from a fixed 13-category taxonomy, e.g. `[⚙️ BE › HTTP] Top 9 HTTP Request Methods`. Handles single topics or whole lists. |
