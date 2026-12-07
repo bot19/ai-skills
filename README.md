@@ -2,10 +2,11 @@
 
 My personal Claude skills. Each skill lives unpacked in its own folder in the root, with a `SKILL.md` and any supporting files, so you can read it directly.
 
-Three folders are not part of the main list:
+Four folders are not part of the main list:
 
+- [`global/`](global/) holds my global agent instructions (see [Global instructions](#global-instructions)).
 - [`artifacts/`](artifacts/) holds example output from my explainer skills, grouped by the skill that made them.
-- `skills library/` holds skills written by other people that I currently use.
+- `skills library/` archives copies of other people's skills, so a working version survives if the original changes or disappears. Its [`.skillignore`](.skillignore) entry keeps skill tools from installing them.
 - `alternate files archive/` holds alternate versions of my own skills, including the packaged single-file versions (`.skill` and `.zip`).
 
 ## Skills
@@ -22,16 +23,34 @@ Three folders are not part of the main list:
 | [onboard-docs](onboard-docs/) | 1.0 | Analyses a codebase and writes 1–4 skimmable onboarding docs under `/docs/onboard/`, covering topology, sequence diagrams, logic flowcharts and testing. |
 | [se-tag](se-tag/) | 1.0 | Tags software-engineering topics with an emoji, category and subtopic prefix from a fixed 13-category taxonomy, e.g. `[⚙️ BE › HTTP] Top 9 HTTP Request Methods`. Handles single topics or whole lists. |
 
+## Global instructions
+
+[`global/AGENTS.md`](global/AGENTS.md) is not a skill. It is the instruction file every agent session loads, whatever the project: answer in KISS style, take multi-step work one item at a time with a progress tracker, and keep token cost down.
+
+| File | Version | Summary |
+| --- | --- | --- |
+| [global/AGENTS.md](global/AGENTS.md) | 1.0 | How agents communicate with me (KISS answers, one step at a time, progress tracker) and keep token cost down (new sessions, `/compact`, `/handoff`). |
+
+It is written as `AGENTS.md` so any agent can use it. Claude Code reads `~/.claude/CLAUDE.md` instead, so that file only imports this one. Set it up once per machine:
+
+```sh
+echo '@~/Code/ai-skills/global/AGENTS.md' > ~/.claude/CLAUDE.md
+```
+
+Edits here then apply to every new Claude Code session, with nothing to copy. Adjust the path if you cloned this repo elsewhere.
+
 ## Versioning
 
-Each skill's version is stored in its `SKILL.md` frontmatter:
+Each skill's version is stored in its `SKILL.md` frontmatter, and `global/AGENTS.md` uses the same frontmatter:
 
 ```yaml
 metadata:
   version: "1.0"
 ```
 
-When you change a skill, bump its version here and in its frontmatter.
+When you change a skill or `global/AGENTS.md`, bump its version here and in its frontmatter.
+
+Copies uploaded to claude.ai have to be updated by hand. Compare their version with this README to spot an outdated one: a copy with no version predates `1.0`.
 
 ## Keeping this repo clean
 

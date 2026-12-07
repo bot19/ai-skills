@@ -34,4 +34,4 @@ New clone? Enable it once: `git config core.hooksPath .githooks`.
 
 ## Conventions
 
-- Skill versions: follow the "Versioning" section of `README.md`.
+- Skill and `global/AGENTS.md` versions: follow the "Versioning" section of `README.md`.
