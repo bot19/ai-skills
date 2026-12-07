@@ -1,10 +1,10 @@
 #!/bin/sh
-# Commits to this repo go through an AI session that scrubs files first (see CLAUDE.md).
+# Commits to this repo go through an AI session that scrubs files first (see AGENTS.md).
 # Claude Code sets CLAUDECODE=1 in its shell; anything else is turned away.
 
 if [ "$CLAUDECODE" != "1" ]; then
   echo "✋ Commit blocked: commits here go through a Claude Code session," >&2
-  echo "   which scrubs sensitive info first (see CLAUDE.md). Ask Claude to commit." >&2
+  echo "   which scrubs sensitive info first (see AGENTS.md). Ask Claude to commit." >&2
   exit 1
 fi
 
@@ -25,6 +25,6 @@ hits=$(git diff --cached --name-only --diff-filter=ACM -z |
 if [ -n "$hits" ]; then
   echo "✋ Commit blocked: possible sensitive info in staged files:" >&2
   echo "$hits" >&2
-  echo "   Scrub per CLAUDE.md, re-stage, and commit again." >&2
+  echo "   Scrub per AGENTS.md, re-stage, and commit again." >&2
   exit 1
 fi
